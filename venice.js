@@ -146,15 +146,7 @@ async function veniceModels(options = {}) {
     }
 }
 
-module.exports = veniceChat;
-module.exports.models = veniceModels;
-
-// Example:
-// const veniceChat = require("./venice");
-//
-// (async () => {
-//     const result = await veniceChat("Halo, siapa kamu?", {
-//         system: "Jawab singkat dalam bahasa Indonesia."
-//     });
-//     console.log(JSON.stringify(result, null, 4));
-// })();
+module.exports = {
+    veniceChat,
+    veniceModels
+};

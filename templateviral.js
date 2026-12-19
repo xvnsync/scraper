@@ -253,23 +253,7 @@ async function search(query, limitOrOptions = DEFAULT_LIMIT) {
     }
 }
 
-module.exports = home;
-module.exports.home = home;
-module.exports.search = search;
-
-// Example:
-// const templateViral = require("./templateviral");
-//
-// (async () => {
-//     const homeResult = await templateViral.home();
-//     console.log(JSON.stringify(homeResult, null, 4));
-//
-//     const home25Result = await templateViral.home(25);
-//     console.log(JSON.stringify(home25Result, null, 4));
-//
-//     const searchResult = await templateViral.search("prst");
-//     console.log(JSON.stringify(searchResult, null, 4));
-//
-//     const search25Result = await templateViral.search("prst", 25);
-//     console.log(JSON.stringify(search25Result, null, 4));
-// })();
+module.exports = {
+    home,
+    search
+};
