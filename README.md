@@ -14,6 +14,7 @@ Tujuan repository ini adalah untuk berbagi pengetahuan dan memudahkan siapa pun 
 
 Saat ini repository ini berisi beberapa file berikut:
 
+- **savefromins.js** — Downloader Instagram dari SaveFromIns untuk mengambil detail media serta link download video, foto, carousel, dan audio MP3 apabila tersedia.
 - **templateviral.js** — Scraper untuk mengambil daftar template dari halaman utama dan pencarian Template Viral, termasuk dukungan pengaturan jumlah data yang ingin diambil.
 - **tiktok.js** — Scraper profile publik TikTok untuk mengambil informasi pengguna, bio, avatar, status akun, tautan bio, dan statistik seperti followers, following, likes, serta jumlah video.
 - **venice.js** — Integrasi chat Venice AI menggunakan API resmi Venice, lengkap dengan dukungan system prompt, riwayat percakapan, pemilihan model, dan daftar model yang tersedia.
