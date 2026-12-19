@@ -15,6 +15,7 @@ Tujuan repository ini adalah untuk berbagi pengetahuan dan memudahkan siapa pun 
 Saat ini repository ini berisi beberapa file berikut:
 
 - **templateviral.js** — Scraper untuk mengambil daftar template dari halaman utama dan pencarian Template Viral, termasuk dukungan pengaturan jumlah data yang ingin diambil.
+- **tiktok.js** — Scraper profile publik TikTok untuk mengambil informasi pengguna, bio, avatar, status akun, tautan bio, dan statistik seperti followers, following, likes, serta jumlah video.
 - **venice.js** — Integrasi chat Venice AI menggunakan API resmi Venice, lengkap dengan dukungan system prompt, riwayat percakapan, pemilihan model, dan daftar model yang tersedia.
 
 Daftar tersebut akan terus bertambah seiring dengan adanya website atau layanan baru yang saya eksplorasi. Setiap scraper baru akan ditambahkan sebagai file terpisah dengan nama yang sesuai agar repository ini tetap rapi dan mudah ditelusuri.
