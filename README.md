@@ -1,57 +1,64 @@
 # Scraper
 
-Kumpulan scraper JavaScript CommonJS oleh **XvnSynC - t.me/luyatiem**.
+Selamat datang di **Scraper**, sebuah repository sharing code yang berisi kumpulan kode scraper JavaScript yang saya buat dan bagikan untuk dipelajari, digunakan, dan dikembangkan kembali.
 
-## Files
+Repository ini dibuat sebagai tempat berbagi hasil eksplorasi saya dalam memahami cara sebuah website menyajikan data, bagaimana API publik bekerja, dan bagaimana data tersebut dapat diambil serta diolah menjadi format JSON yang rapi dan mudah digunakan. Setiap file di dalam repository ini berdiri sendiri dan diberi nama sesuai dengan website atau layanan yang menjadi targetnya, sehingga strukturnya mudah dipahami dan mudah dikembangkan ketika ada scraper baru yang ditambahkan.
 
-- `templateviral.js` — Home dan search template dari Template Viral. Default `limit` adalah 10 dan mendukung limit lebih dari 10.
-- `venice.js` — Chat Venice AI melalui API resmi Venice. Membutuhkan environment variable `VENICE_API_KEY`.
+## Tentang Repository Ini
 
-## Template Viral
+Scraper bukan sekadar kumpulan kode yang dibuat secara asal. Setiap scraper di repository ini disusun melalui proses investigasi terlebih dahulu, mulai dari memahami struktur website, mencari sumber data yang paling stabil, memeriksa endpoint atau API yang digunakan, sampai memastikan hasil akhirnya memiliki format yang konsisten.
 
-```js
-const templateViral = require("./templateviral");
+Tujuan repository ini adalah untuk berbagi pengetahuan dan memudahkan siapa pun yang sedang belajar web scraping, membangun bot, membuat REST API, atau mengembangkan aplikasi yang membutuhkan data dari website lain. Kode yang dibagikan diharapkan dapat menjadi bahan belajar sekaligus titik awal untuk membuat proyek yang lebih besar.
 
-(async () => {
-    const home = await templateViral.home();
-    console.log(JSON.stringify(home, null, 4));
+## Isi Repository
 
-    const home25 = await templateViral.home(25);
-    console.log(JSON.stringify(home25, null, 4));
+Saat ini repository ini berisi beberapa file berikut:
 
-    const search = await templateViral.search("prst");
-    console.log(JSON.stringify(search, null, 4));
+- **templateviral.js** — Scraper untuk mengambil daftar template dari halaman utama dan pencarian Template Viral, termasuk dukungan pengaturan jumlah data yang ingin diambil.
+- **venice.js** — Integrasi chat Venice AI menggunakan API resmi Venice, lengkap dengan dukungan system prompt, riwayat percakapan, pemilihan model, dan daftar model yang tersedia.
 
-    const search25 = await templateViral.search("prst", 25);
-    console.log(JSON.stringify(search25, null, 4));
-})();
-```
+Daftar tersebut akan terus bertambah seiring dengan adanya website atau layanan baru yang saya eksplorasi. Setiap scraper baru akan ditambahkan sebagai file terpisah dengan nama yang sesuai agar repository ini tetap rapi dan mudah ditelusuri.
 
-Catatan:
+## Standar Kode
 
-- Home mendukung pagination untuk limit di atas 60.
-- Search dari API Template Viral maksimum 60 item.
-- Filter aplikasi tersedia melalui opsi `app: "capcut"` atau `app: "alight-motion"`.
+Agar setiap file mudah dibaca dan konsisten, scraper di repository ini mengikuti standar berikut:
 
-## Venice AI
+- Menggunakan JavaScript untuk Node.js.
+- Menggunakan format CommonJS.
+- Menggunakan indentasi empat spasi.
+- Mengutamakan kode yang sederhana, jelas, dan mudah dikembangkan.
+- Menyertakan penanganan error agar kegagalan request tidak membuat aplikasi berhenti secara tiba-tiba.
+- Menggunakan timeout pada request untuk menghindari proses yang menggantung terlalu lama.
+- Mengembalikan hasil dalam format JSON yang konsisten.
+- Menyertakan identitas creator pada setiap hasil scraper.
+- Tidak menuliskan API key, token, cookie, atau data rahasia lainnya langsung di dalam kode.
 
-```js
-const veniceChat = require("./venice");
+Standar tersebut diterapkan supaya setiap file tidak hanya dapat dijalankan, tetapi juga nyaman dibaca, dipelajari, dan dimodifikasi sesuai kebutuhan masing-masing.
 
-(async () => {
-    const result = await veniceChat("Halo, siapa kamu?");
-    console.log(JSON.stringify(result, null, 4));
-})();
-```
+## Cara Menggunakan
 
-Isi `VENICE_API_KEY` melalui environment variable. Jangan menulis API key langsung di dalam kode.
+Setiap file dapat digunakan secara terpisah sesuai kebutuhan. Secara umum, Anda hanya perlu mengambil file scraper yang diinginkan, memasukkannya ke dalam proyek Node.js Anda, lalu memanggil fungsi yang tersedia dari file tersebut.
 
-## Result Format
+Beberapa scraper mungkin membutuhkan konfigurasi tambahan, seperti API key atau environment variable. Jika hal tersebut diperlukan, keterangan pendukungnya akan dituliskan di dalam file scraper yang bersangkutan. Pastikan data rahasia seperti API key disimpan dengan aman dan tidak dibagikan ke publik.
 
-```json
-{
-    "creator": "XvnSynC - t.me/luyatiem",
-    "status": true,
-    "result": {}
-}
-```
+## Catatan Penting
+
+Website dan API dapat berubah sewaktu-waktu. Endpoint, struktur data, batas request, maupun kebijakan akses dari sebuah layanan dapat diperbarui oleh pemiliknya, sehingga scraper yang sebelumnya berjalan normal mungkin membutuhkan penyesuaian di kemudian hari.
+
+Gunakan kode di repository ini secara bijak dan bertanggung jawab. Hormati ketentuan layanan, batas penggunaan, serta hak pemilik website atau layanan yang menjadi target. Jangan menggunakan scraper untuk membebani server, melewati sistem keamanan, mengakses data pribadi, atau melakukan aktivitas yang merugikan pihak lain.
+
+Repository ini dibagikan untuk tujuan pembelajaran dan pengembangan. Pengguna bertanggung jawab penuh atas cara mereka menggunakan kode yang tersedia di dalamnya.
+
+## Kontribusi dan Masukan
+
+Masukan, laporan error, dan saran pengembangan sangat diterima. Jika Anda menemukan scraper yang tidak lagi berfungsi, memiliki ide perbaikan, atau ingin mengusulkan website lain untuk dieksplorasi, silakan sampaikan melalui repository ini.
+
+Setiap kontribusi yang membantu menjaga kualitas, kerapian, dan kebermanfaatan repository ini akan sangat dihargai.
+
+## Creator
+
+Repository ini dibuat dan dikelola oleh **XvnSynC**.
+
+Telegram: [t.me/luyatiem](https://t.me/luyatiem)
+
+Terima kasih sudah berkunjung. Semoga kode yang dibagikan di repository ini bermanfaat, dapat membantu proses belajar Anda, dan menginspirasi lahirnya proyek-proyek baru yang lebih baik.
