@@ -1,3 +1,12 @@
+/*
+ * Judul : Venice AI Chat
+ * Base URL : https://venice.ai/
+ * Author : XvnSynC - t.me/luyatiem
+ * Deskripsi : Integrasi Venice AI menggunakan API resmi Venice untuk mengirim prompt chat, menggunakan system prompt dan riwayat percakapan, memilih model, mengatur temperature dan max tokens, mengaktifkan web search, serta mengambil daftar model yang tersedia. Membutuhkan VENICE_API_KEY melalui environment variable.
+ * Channel Telegram : https://t.me/aboutvin7x
+ * Channel WhatsApp : https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
+ */
+
 'use strict';
 
 const creator = "XvnSynC - t.me/luyatiem";

@@ -1,3 +1,12 @@
+/*
+ * Judul : TemplateViral Scraper
+ * Base URL : https://templateviral.web.id/
+ * Author : XvnSynC - t.me/luyatiem
+ * Deskripsi : Scraper TemplateViral untuk mengambil daftar template dari halaman utama dan mencari template berdasarkan keyword. Mendukung pengaturan limit, pagination untuk daftar template, filter aplikasi CapCut atau Alight Motion, serta hasil JSON berisi informasi template, thumbnail, preview, durasi, rasio, dan jumlah slot.
+ * Channel Telegram : https://t.me/aboutvin7x
+ * Channel WhatsApp : https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
+ */
+
 'use strict';
 
 const creator = "XvnSynC - t.me/luyatiem";

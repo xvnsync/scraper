@@ -1,3 +1,12 @@
+/*
+ * Judul : TikTok Profile Scraper
+ * Base URL : https://www.tiktok.com/
+ * Author : XvnSynC - t.me/luyatiem
+ * Deskripsi : Scraper profile publik TikTok untuk mengambil informasi pengguna berdasarkan username atau URL profile, termasuk nickname, bio, avatar, bio link, status verified, status private account, tanggal pembuatan akun, followers, following, likes, dan jumlah video.
+ * Channel Telegram : https://t.me/aboutvin7x
+ * Channel WhatsApp : https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
+ */
+
 'use strict';
 
 const creator = "XvnSynC - t.me/luyatiem";
