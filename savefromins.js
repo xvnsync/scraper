@@ -9,6 +9,7 @@
 
 'use strict';
 
+const crypto = require("crypto");
 const { JSDOM } = require("jsdom");
 
 const creator = "XvnSynC - t.me/luyatiem";
