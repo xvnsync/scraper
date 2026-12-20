@@ -10,7 +10,7 @@
 ![JavaScript](https://img.shields.io/badge/made%20with-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/runtime-Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
 
-[About](#-about) · [Currently Rebuilding](#-currently-rebuilding) · [Collection](#-collection) · [Stack](#-stack) · [Features](#-features) · [Rules](#-rules) · [Creator](#-creator) · [Connect](#-connect)
+[About](#-about) · [Currently Rebuilding](#-currently-rebuilding) · [Stack](#-stack) · [Features](#-features) · [Rules](#-rules) · [Creator](#-creator) · [Connect](#-connect)
 
 ![GitHub followers](https://img.shields.io/github/followers/xvnsync?style=flat-square&logo=github&label=Followers&color=7c3aed)
 ![GitHub stars](https://img.shields.io/github/stars/xvnsync/scraper?style=flat-square&logo=github&label=Stars&color=f59e0b)
@@ -21,7 +21,6 @@
 
 - [About](#-about)
 - [Currently Rebuilding](#-currently-rebuilding)
-- [Collection](#-collection)
 - [Stack](#-stack)
 - [Features](#-features)
 - [Rules](#-rules)
@@ -61,16 +60,6 @@ Setiap scraper dirancang agar sederhana, rapi, mudah dipelajari, dan menghasilka
     </td>
   </tr>
 </table>
-
-## 📦 Collection
-
-### 📥 Downloader
-
-| Module | Status | Description |
-| --- | :---: | --- |
-| [`downloader/spotifyplay.js`](https://github.com/xvnsync/scraper/blob/main/downloader/spotifyplay.js) | 🚧 Rebuilding | Placeholder untuk scraper Spotify yang sedang dibuat ulang; belum berisi code dan belum siap digunakan |
-
-Daftar ini akan diperbarui setiap kali scraper baru selesai diuji dan siap dibagikan.
 
 ## 🛠️ Stack
 
