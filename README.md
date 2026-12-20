@@ -64,9 +64,11 @@ Setiap scraper dirancang agar sederhana, rapi, mudah dipelajari, dan menghasilka
 
 ## 📦 Collection
 
-| Module | Description |
-| --- | --- |
-| `coming-soon` | Scraper baru sedang dibuat ulang dan diuji sebelum dirilis |
+### 📥 Downloader
+
+| Module | Status | Description |
+| --- | :---: | --- |
+| [`downloader/spotifyplay.js`](https://github.com/xvnsync/scraper/blob/main/downloader/spotifyplay.js) | 🚧 Rebuilding | Placeholder untuk scraper Spotify yang sedang dibuat ulang; belum berisi code dan belum siap digunakan |
 
 Daftar ini akan diperbarui setiap kali scraper baru selesai diuji dan siap dibagikan.
 
