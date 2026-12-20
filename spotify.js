@@ -2,7 +2,7 @@
  * Judul : Spotify Metadata Search
  * Base URL : https://open.spotify.com/
  * Author : XvnSynC - t.me/luyatiem
- * Deskripsi : Scraper metadata musik legal untuk search track, album, artist, dan playlist, serta mengambil detail track, album, artist, dan playlist dari URL atau ID Spotify. Mendukung Spotify Web API resmi apabila SPOTIFY_CLIENT_ID dan SPOTIFY_CLIENT_SECRET tersedia, dengan fallback metadata publik iTunes Search API dan Spotify oEmbed/embed untuk detail URL. Mengembalikan cover, artist, album, durasi, tanggal rilis, genre, URL Spotify/Apple Music, dan preview resmi apabila tersedia, tanpa URL download MP3 full.
+ * Deskripsi : Scraper metadata musik legal untuk search track, album, artist, dan playlist, serta mengambil detail track, album, artist, dan playlist dari URL atau ID Spotify. Menggunakan Spotify Web API resmi untuk search dan detail, serta Spotify oEmbed/embed untuk detail URL apabila credential belum diisi. Isi const SPOTIFY_CLIENT_ID dan SPOTIFY_CLIENT_SECRET di bagian atas file untuk mengaktifkan search. Mengembalikan cover, artist, album, durasi, tanggal rilis, genre, URL Spotify, dan preview resmi apabila tersedia, tanpa URL download MP3 full.
  * Channel Telegram : https://t.me/aboutvin7x
  * Channel WhatsApp : https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
  */
@@ -10,6 +10,8 @@
 'use strict';
 
 const creator = "XvnSynC - t.me/luyatiem";
+const SPOTIFY_CLIENT_ID = "";
+const SPOTIFY_CLIENT_SECRET = "";
 const validTypes = ["track", "album", "artist", "playlist"];
 
 function success(result) {
@@ -85,8 +87,8 @@ async function fetchJson(url, options = {}) {
 }
 
 async function getSpotifyToken(options) {
-    const clientId = options.clientId || process.env.SPOTIFY_CLIENT_ID || "";
-    const clientSecret = options.clientSecret || process.env.SPOTIFY_CLIENT_SECRET || "";
+    const clientId = options.clientId || SPOTIFY_CLIENT_ID;
+    const clientSecret = options.clientSecret || SPOTIFY_CLIENT_SECRET;
 
     if (!clientId || !clientSecret) {
         return null;
@@ -148,68 +150,6 @@ function mapSpotifyItem(item, type) {
     };
 }
 
-function artwork(url) {
-    return url ? url.replace(/\/\d+x\d+bb\./, "/600x600bb.") : null;
-}
-
-function mapItunesItem(item, type) {
-    if (type === "artist") {
-        return {
-            type,
-            id: item.artistId ? String(item.artistId) : null,
-            name: item.artistName || null,
-            artists: [],
-            album: null,
-            cover: null,
-            images: [],
-            durationMs: null,
-            explicit: null,
-            popularity: null,
-            genres: item.primaryGenreName ? [item.primaryGenreName] : [],
-            followers: null,
-            totalTracks: null,
-            owner: null,
-            description: null,
-            previewUrl: null,
-            url: item.artistViewUrl || item.artistLinkUrl || null,
-            spotifySearchUrl: item.artistName ? `https://open.spotify.com/search/${encodeURIComponent(item.artistName)}` : null
-        };
-    }
-
-    const isAlbum = type === "album";
-
-    return {
-        type,
-        id: String(isAlbum ? item.collectionId || "" : item.trackId || "") || null,
-        name: isAlbum ? item.collectionName || null : item.trackName || null,
-        artists: item.artistName ? [{
-            id: item.artistId ? String(item.artistId) : null,
-            name: item.artistName,
-            url: item.artistViewUrl || null
-        }] : [],
-        album: {
-            id: item.collectionId ? String(item.collectionId) : null,
-            name: item.collectionName || null,
-            releaseDate: item.releaseDate || null,
-            totalTracks: item.trackCount ?? null,
-            url: item.collectionViewUrl || null
-        },
-        cover: artwork(item.artworkUrl100 || item.artworkUrl60 || item.artworkUrl30),
-        images: [artwork(item.artworkUrl100)].filter(Boolean),
-        durationMs: item.trackTimeMillis ?? null,
-        explicit: isAlbum ? item.collectionExplicitness === "explicit" : item.trackExplicitness === "explicit",
-        popularity: null,
-        genres: item.primaryGenreName ? [item.primaryGenreName] : [],
-        followers: null,
-        totalTracks: item.trackCount ?? null,
-        owner: null,
-        description: null,
-        previewUrl: item.previewUrl || null,
-        url: isAlbum ? item.collectionViewUrl || null : item.trackViewUrl || null,
-        spotifySearchUrl: `https://open.spotify.com/search/${encodeURIComponent(`${item.trackName || item.collectionName || ""} ${item.artistName || ""}`.trim())}`
-    };
-}
-
 async function searchSpotifyApi(query, types, config, options) {
     const token = await getSpotifyToken({ ...options, timeout: config.timeout });
 
@@ -255,22 +195,6 @@ async function searchSpotifyApi(query, types, config, options) {
     return result;
 }
 
-async function searchItunes(query, type, config) {
-    const entity = type === "track" ? "song" : type === "artist" ? "musicArtist" : type;
-    const params = new URLSearchParams({
-        term: query,
-        media: "music",
-        entity,
-        limit: String(config.limit),
-        country: config.market
-    });
-    const data = await fetchJson(`https://itunes.apple.com/search?${params}`, {
-        timeout: config.timeout
-    });
-
-    return (data.results || []).map((item) => mapItunesItem(item, type));
-}
-
 async function search(query, options = {}) {
     try {
         if (typeof query !== "string" || !query.trim()) {
@@ -287,34 +211,11 @@ async function search(query, options = {}) {
 
         const spotifyResult = await searchSpotifyApi(query.trim(), types, config, options);
 
-        if (spotifyResult) {
-            return success(spotifyResult);
+        if (!spotifyResult) {
+            throw new Error("SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET must be filled in spotify.js");
         }
 
-        const result = {
-            query: query.trim(),
-            source: "itunes-search-api",
-            spotifySearchUrl: `https://open.spotify.com/search/${encodeURIComponent(query.trim())}`,
-            tracks: [],
-            albums: [],
-            artists: [],
-            playlists: [],
-            note: "Playlist search requires SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET for the official Spotify Web API"
-        };
-
-        if (types.includes("track")) {
-            result.tracks = await searchItunes(query.trim(), "track", config);
-        }
-
-        if (types.includes("album")) {
-            result.albums = await searchItunes(query.trim(), "album", config);
-        }
-
-        if (types.includes("artist")) {
-            result.artists = await searchItunes(query.trim(), "artist", config);
-        }
-
-        return success(result);
+        return success(spotifyResult);
     } catch (error) {
         return failure(error);
     }
