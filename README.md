@@ -1,6 +1,6 @@
 <div align="center">
 
-# XVNSYNC SCRAPER
+# MELVIN SCRAPER
 
 ### JAVASCRIPT SCRAPING COLLECTION
 
@@ -19,7 +19,7 @@
 
 ## ◇ About
 
-**XvnSynC Scraper** adalah repository sharing code berisi kumpulan scraper JavaScript yang dibuat melalui proses investigasi website, pemeriksaan sumber data, dan pengujian sebelum dibagikan.
+**Melvin Scraper** adalah repository sharing code berisi kumpulan scraper JavaScript yang dibuat melalui proses investigasi website, pemeriksaan sumber data, dan pengujian sebelum dibagikan.
 
 Setiap scraper dirancang agar sederhana, rapi, mudah dipelajari, dan menghasilkan JSON yang konsisten. Repository ini sedang disiapkan ulang: file lama telah dihapus, dan scraper baru yang sudah diuji akan ditambahkan kembali secara bertahap.
 
@@ -37,11 +37,40 @@ Daftar ini akan diperbarui setiap kali scraper baru selesai diuji dan siap dibag
 
 <div align="center">
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![CommonJS](https://img.shields.io/badge/CommonJS-111827?style=for-the-badge)
-![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+### Languages & Runtime
+
+<img src="https://skillicons.dev/icons?i=js,nodejs" alt="JavaScript and Node.js" height="52" />
+
+### Tools & Platforms
+
+<img src="https://skillicons.dev/icons?i=github,git,vscode,npm" alt="GitHub, Git, VS Code, and npm" height="52" />
+
+### AI Tools
+
+<table>
+  <tr>
+    <td align="center" width="96">
+      <img src="https://cdn.simpleicons.org/claude/D97757" width="42" height="42" alt="Claude" /><br />
+      <sub><b>Claude</b></sub>
+    </td>
+    <td align="center" width="96">
+      <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" width="42" height="42" alt="Gemini" /><br />
+      <sub><b>Gemini</b></sub>
+    </td>
+    <td align="center" width="96">
+      <img src="https://cdn.simpleicons.org/googlegemini/4285F4" width="42" height="42" alt="AntiGravity" /><br />
+      <sub><b>AntiGravity</b></sub>
+    </td>
+    <td align="center" width="96">
+      <img src="https://cdn.simpleicons.org/opencode/FFFFFF" width="42" height="42" alt="OpenCode" /><br />
+      <sub><b>OpenCode</b></sub>
+    </td>
+    <td align="center" width="96">
+      <img src="https://img.shields.io/badge/H-Hermes%20Agent-7c3aed?style=flat-square" width="42" height="42" alt="Hermes Agent" /><br />
+      <sub><b>Hermes Agent</b></sub>
+    </td>
+  </tr>
+</table>
 
 </div>
 
@@ -69,13 +98,17 @@ Repository ini dibagikan untuk belajar dan dikembangkan secara bertanggung jawab
 
 ## ◇ Creator
 
-<div align="center">
-
-### XvnSynC
-
-Founder · Lead Developer
-
-</div>
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="https://github.com/xvnsync">
+        <img src="https://github.com/xvnsync.png" width="96" height="96" style="border-radius:50%;" alt="Melvin D Zephyrine" />
+        <br /><sub><b>Melvin D Zephyrine</b></sub>
+      </a>
+      <br /><sub>@xvnsync · Founder · Lead Developer</sub>
+    </td>
+  </tr>
+</table>
 
 ## ◇ Contribute
 
@@ -87,13 +120,15 @@ Pastikan setiap kontribusi menghormati sumber asli, tidak menghapus credit, dan 
 
 <div align="center">
 
-**OFFICIAL CHANNELS**
+**CHANNEL**
 
-[Telegram Channel](https://t.me/aboutvin7x) · [WhatsApp Channel](https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W) · [GitHub](https://github.com/xvnsync)
+[![Telegram Channel](https://img.shields.io/badge/Telegram%20Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/aboutvin7x)
+[![WhatsApp Channel](https://img.shields.io/badge/WhatsApp%20Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W)
 
-**CREATOR**
+**CONTACT**
 
-[Telegram](https://t.me/luyatiem)
+[![Telegram Contact](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/luyatiem)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xvnsync)
 
 </div>
 
@@ -110,7 +145,7 @@ Repository ini dibagikan untuk tujuan pembelajaran dan pengembangan. Pengguna be
 
 <div align="center">
 
-**XVNSYNC SCRAPER — Investigated carefully. Tested honestly. Shared openly.**
+**MELVIN SCRAPER — Investigated carefully. Tested honestly. Shared openly.**
 
 © 2026 XvnSynC
 
