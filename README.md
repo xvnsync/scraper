@@ -16,6 +16,7 @@ Saat ini repository ini berisi beberapa file berikut:
 
 - **nanobanana.js** — Editor gambar Nano Banana dari Unwatermark AI untuk mengedit gambar menggunakan prompt teks, dengan dukungan input local path, Buffer, atau URL serta pilihan aspect ratio.
 - **saveus.js** — Downloader SaveUs untuk menganalisis URL media dari banyak platform, mengambil detail serta format video dan audio MP3, lalu membuat job download sampai link file hasilnya siap.
+- **spotify.js** — Scraper metadata musik legal untuk search track, album, artist, dan playlist serta detail track, album, artist, dan playlist Spotify, lengkap dengan cover, durasi, tanggal rilis, genre, dan preview resmi apabila tersedia.
 - **savefromins.js** — Downloader Instagram dari SaveFromIns untuk mengambil detail media serta link download video, foto, carousel, dan audio MP3 apabila tersedia.
 - **templateviral.js** — Scraper untuk mengambil daftar template dari halaman utama dan pencarian Template Viral, termasuk dukungan pengaturan jumlah data yang ingin diambil.
 - **tiktok.js** — Scraper profile publik TikTok untuk mengambil informasi pengguna, bio, avatar, status akun, tautan bio, dan statistik seperti followers, following, likes, serta jumlah video.
