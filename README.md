@@ -10,6 +10,8 @@
 ![JavaScript](https://img.shields.io/badge/made%20with-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/runtime-Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
 
+[About](#-about) · [Currently Rebuilding](#-currently-rebuilding) · [Collection](#-collection) · [Stack](#-stack) · [Features](#-features) · [Rules](#-rules) · [Creator](#-creator) · [Connect](#-connect)
+
 ![GitHub followers](https://img.shields.io/github/followers/xvnsync?style=flat-square&logo=github&label=Followers&color=7c3aed)
 ![GitHub stars](https://img.shields.io/github/stars/xvnsync/scraper?style=flat-square&logo=github&label=Stars&color=f59e0b)
 ![Status](https://img.shields.io/badge/Status-Open%20to%20Collab-22c55e?style=flat-square)
@@ -89,11 +91,15 @@ Daftar ini akan diperbarui setiap kali scraper baru selesai diuji dan siap dibag
       <sub><b>Claude</b></sub>
     </td>
     <td align="center" width="96">
-      <img src="https://cdn.simpleicons.org/googlegemini/4285F4" width="42" height="42" alt="AntiGravity" /><br />
+      <img src="https://ai.sitebard.com/icons/svg/antigravity-color.svg" width="42" height="42" alt="AntiGravity" /><br />
       <sub><b>AntiGravity</b></sub>
     </td>
     <td align="center" width="96">
-      <img src="https://cdn.simpleicons.org/opencode/FFFFFF" width="42" height="42" alt="OpenCode" /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/opencode/FFFFFF" />
+        <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/opencode/111827" />
+        <img src="https://cdn.simpleicons.org/opencode/111827" width="42" height="42" alt="OpenCode" />
+      </picture><br />
       <sub><b>OpenCode</b></sub>
     </td>
   </tr>
@@ -109,6 +115,17 @@ Standar yang digunakan:
 - Timeout dan penanganan error pada setiap request
 - Hasil JSON konsisten dan menyertakan identitas creator
 - Tidak ada API key, token, cookie, atau data rahasia di dalam kode
+
+## ✨ Features
+
+| Feature | Status |
+| --- | :---: |
+| Investigasi sumber data sebelum coding | ✅ |
+| JavaScript CommonJS | ✅ |
+| Hasil JSON konsisten | ✅ |
+| Timeout dan error handling | ✅ |
+| Pengujian sebelum dibagikan | ✅ |
+| Tanpa secret di dalam kode | ✅ |
 
 ## 📜 Rules
 
