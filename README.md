@@ -10,8 +10,6 @@
 ![JavaScript](https://img.shields.io/badge/made%20with-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/runtime-Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
 
-[About](#-about) · [Currently Rebuilding](#-currently-rebuilding) · [Collection](#-collection) · [Stack](#-stack) · [Features](#-features) · [Rules](#-rules) · [Creator](#-creator) · [Connect](#-connect)
-
 ![GitHub followers](https://img.shields.io/github/followers/xvnsync?style=flat-square&logo=github&label=Followers&color=7c3aed)
 ![GitHub stars](https://img.shields.io/github/stars/xvnsync/scraper?style=flat-square&logo=github&label=Stars&color=f59e0b)
 ![Status](https://img.shields.io/badge/Status-Open%20to%20Collab-22c55e?style=flat-square)
