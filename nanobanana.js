@@ -149,7 +149,7 @@ async function requestJson(url, options, timeout) {
             signal: AbortSignal.timeout(timeout)
         });
     } catch (error) {
-        if (error.name === "TimeoutError") {
+        if (error.name === "TimeoutError" || options.method !== "GET") {
             throw error;
         }
 
@@ -175,7 +175,13 @@ async function requestJson(url, options, timeout) {
     return data;
 }
 
-async function nanoBanana(input, prompt, options = {}) {
+function createApiError(data, fallback) {
+    const error = new Error(getErrorMessage(data, fallback));
+    error.code = data?.code;
+    return error;
+}
+
+async function runNanoBanana(input, prompt, options = {}) {
     try {
         if (!options || typeof options !== "object" || Array.isArray(options)) {
             throw new Error("Options must be an object");
@@ -243,7 +249,7 @@ async function nanoBanana(input, prompt, options = {}) {
         }, Math.min(timeout, 60000));
 
         if (created.code !== 300000 || !created.result?.job_id) {
-            throw new Error(getErrorMessage(created, "Failed to create Nano Banana job"));
+            throw createApiError(created, "Failed to create Nano Banana job");
         }
 
         const jobId = created.result.job_id;
@@ -281,7 +287,7 @@ async function nanoBanana(input, prompt, options = {}) {
             }
 
             if (job.code !== 300006) {
-                throw new Error(getErrorMessage(job, "Nano Banana job failed"));
+                throw createApiError(job, "Nano Banana job failed");
             }
 
             await sleep(pollInterval);
@@ -292,9 +298,22 @@ async function nanoBanana(input, prompt, options = {}) {
         return {
             creator,
             status: false,
+            code: Number.isInteger(error.code) && error.code > 1000 ? error.code : null,
             message: error.name === "TimeoutError" ? "Request timed out" : error.message
         };
     }
+}
+
+async function nanoBanana(input, prompt, options = {}) {
+    const result = await runNanoBanana(input, prompt, options);
+    const transientCodes = [300008, 500000];
+
+    if (result.status || !transientCodes.includes(result.code)) {
+        return result;
+    }
+
+    await sleep(3000);
+    return runNanoBanana(input, prompt, options);
 }
 
 async function editImage(input, prompt, options = {}) {
