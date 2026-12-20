@@ -1,69 +1,117 @@
-# Scraper
+<div align="center">
 
-Selamat datang di **Scraper**, sebuah repository sharing code yang berisi kumpulan kode scraper JavaScript yang saya buat dan bagikan untuk dipelajari, digunakan, dan dikembangkan kembali.
+# XVNSYNC SCRAPER
 
-Repository ini dibuat sebagai tempat berbagi hasil eksplorasi saya dalam memahami cara sebuah website menyajikan data, bagaimana API publik bekerja, dan bagaimana data tersebut dapat diambil serta diolah menjadi format JSON yang rapi dan mudah digunakan. Setiap file di dalam repository ini berdiri sendiri dan diberi nama sesuai dengan website atau layanan yang menjadi targetnya, sehingga strukturnya mudah dipahami dan mudah dikembangkan ketika ada scraper baru yang ditambahkan.
+### JAVASCRIPT SCRAPING COLLECTION
 
-## Tentang Repository Ini
+**Scraping · JavaScript · Node.js · API · JSON**
 
-Scraper bukan sekadar kumpulan kode yang dibuat secara asal. Setiap scraper di repository ini disusun melalui proses investigasi terlebih dahulu, mulai dari memahami struktur website, mencari sumber data yang paling stabil, memeriksa endpoint atau API yang digunakan, sampai memastikan hasil akhirnya memiliki format yang konsisten.
+![Status](https://img.shields.io/badge/status-rebuilding-7c3aed?style=flat-square)
+![JavaScript](https://img.shields.io/badge/made%20with-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/runtime-Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
+![Creator](https://img.shields.io/badge/creator-XvnSynC-111827?style=flat-square)
 
-Tujuan repository ini adalah untuk berbagi pengetahuan dan memudahkan siapa pun yang sedang belajar web scraping, membangun bot, membuat REST API, atau mengembangkan aplikasi yang membutuhkan data dari website lain. Kode yang dibagikan diharapkan dapat menjadi bahan belajar sekaligus titik awal untuk membuat proyek yang lebih besar.
+[About](#-about) · [Collection](#-collection) · [Stack](#-stack) · [Rules](#-rules) · [Creator](#-creator) · [Connect](#-connect)
 
-## Isi Repository
+</div>
 
-Saat ini repository ini berisi beberapa file berikut:
+---
 
-- **nanobanana.js** — Editor gambar Nano Banana dari Unwatermark AI untuk mengedit gambar menggunakan prompt teks, dengan dukungan input local path, Buffer, atau URL serta pilihan aspect ratio.
-- **saveus.js** — Downloader SaveUs untuk menganalisis URL media dari banyak platform, mengambil detail serta format video dan audio MP3, lalu membuat job download sampai link file hasilnya siap.
-- **spotify.js** — Scraper metadata musik legal untuk search track, album, artist, dan playlist serta detail track, album, artist, dan playlist Spotify, lengkap dengan cover, durasi, tanggal rilis, genre, preview resmi apabila tersedia, serta plain lyrics dan synced lyrics dari LRCLIB.
-- **savefromins.js** — Downloader Instagram dari SaveFromIns untuk mengambil detail media serta link download video, foto, carousel, dan audio MP3 apabila tersedia.
-- **templateviral.js** — Scraper untuk mengambil daftar template dari halaman utama dan pencarian Template Viral, termasuk dukungan pengaturan jumlah data yang ingin diambil.
-- **tiktok.js** — Scraper profile publik TikTok untuk mengambil informasi pengguna, bio, avatar, status akun, tautan bio, dan statistik seperti followers, following, likes, serta jumlah video.
-- **venice.js** — Integrasi chat Venice AI menggunakan API resmi Venice, lengkap dengan dukungan system prompt, riwayat percakapan, pemilihan model, dan daftar model yang tersedia.
+## ◇ About
 
-Daftar tersebut akan terus bertambah seiring dengan adanya website atau layanan baru yang saya eksplorasi. Setiap scraper baru akan ditambahkan sebagai file terpisah dengan nama yang sesuai agar repository ini tetap rapi dan mudah ditelusuri.
+**XvnSynC Scraper** adalah repository sharing code berisi kumpulan scraper JavaScript yang dibuat melalui proses investigasi website, pemeriksaan sumber data, dan pengujian sebelum dibagikan.
 
-## Standar Kode
+Setiap scraper dirancang agar sederhana, rapi, mudah dipelajari, dan menghasilkan JSON yang konsisten. Repository ini sedang disiapkan ulang: file lama telah dihapus, dan scraper baru yang sudah diuji akan ditambahkan kembali secara bertahap.
 
-Agar setiap file mudah dibaca dan konsisten, scraper di repository ini mengikuti standar berikut:
+> Bukan sekadar mengambil data. Setiap scraper harus jelas sumbernya, teruji hasilnya, dan nyaman dikembangkan kembali.
 
-- Menggunakan JavaScript untuk Node.js.
-- Menggunakan format CommonJS.
-- Menggunakan indentasi empat spasi.
-- Mengutamakan kode yang sederhana, jelas, dan mudah dikembangkan.
-- Menyertakan penanganan error agar kegagalan request tidak membuat aplikasi berhenti secara tiba-tiba.
-- Menggunakan timeout pada request untuk menghindari proses yang menggantung terlalu lama.
-- Mengembalikan hasil dalam format JSON yang konsisten.
-- Menyertakan identitas creator pada setiap hasil scraper.
-- Tidak menuliskan API key, token, cookie, atau data rahasia lainnya langsung di dalam kode.
+## ◇ Collection
 
-Standar tersebut diterapkan supaya setiap file tidak hanya dapat dijalankan, tetapi juga nyaman dibaca, dipelajari, dan dimodifikasi sesuai kebutuhan masing-masing.
+| Module | Description |
+| --- | --- |
+| `coming-soon` | Scraper baru sedang dibuat ulang dan diuji sebelum dirilis |
 
-## Cara Menggunakan
+Daftar ini akan diperbarui setiap kali scraper baru selesai diuji dan siap dibagikan.
 
-Setiap file dapat digunakan secara terpisah sesuai kebutuhan. Secara umum, Anda hanya perlu mengambil file scraper yang diinginkan, memasukkannya ke dalam proyek Node.js Anda, lalu memanggil fungsi yang tersedia dari file tersebut.
+## ◇ Stack
 
-Beberapa scraper mungkin membutuhkan konfigurasi tambahan, seperti API key atau environment variable. Jika hal tersebut diperlukan, keterangan pendukungnya akan dituliskan di dalam file scraper yang bersangkutan. Pastikan data rahasia seperti API key disimpan dengan aman dan tidak dibagikan ke publik.
+<div align="center">
 
-## Catatan Penting
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![CommonJS](https://img.shields.io/badge/CommonJS-111827?style=for-the-badge)
+![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
-Website dan API dapat berubah sewaktu-waktu. Endpoint, struktur data, batas request, maupun kebijakan akses dari sebuah layanan dapat diperbarui oleh pemiliknya, sehingga scraper yang sebelumnya berjalan normal mungkin membutuhkan penyesuaian di kemudian hari.
+</div>
 
-Gunakan kode di repository ini secara bijak dan bertanggung jawab. Hormati ketentuan layanan, batas penggunaan, serta hak pemilik website atau layanan yang menjadi target. Jangan menggunakan scraper untuk membebani server, melewati sistem keamanan, mengakses data pribadi, atau melakukan aktivitas yang merugikan pihak lain.
+Standar yang digunakan:
+
+- JavaScript untuk Node.js dengan format CommonJS
+- Indentasi empat spasi agar kode mudah dibaca
+- Fungsi diekspor dalam satu object dengan nama yang jelas
+- Timeout dan penanganan error pada setiap request
+- Hasil JSON konsisten dan menyertakan identitas creator
+- Tidak ada API key, token, cookie, atau data rahasia di dalam kode
+
+## ◇ Rules
+
+Repository ini dibagikan untuk belajar dan dikembangkan secara bertanggung jawab. Dengan menggunakan kode dari repository ini, kamu setuju untuk menghormati ketentuan berikut:
+
+- **Dilarang claim** kode ini sebagai hasil karya sendiri.
+- **Dilarang rename, recode, atau mengubah identitas creator** untuk menghilangkan asal-usul kode tanpa izin.
+- **Dilarang menghapus credit** XvnSynC dari file, header, maupun hasil JSON.
+- **Dilarang menjual ulang** kode dari repository ini, baik sebagian maupun seluruhnya, tanpa izin.
+- Jika ingin membagikan ulang atau mengembangkan kode ini, sertakan credit dan tautan ke repository asli.
+- Gunakan scraper secara bijak, hormati ketentuan layanan website target, dan jangan membebani server atau melewati sistem keamanan.
+
+> Menghargai creator itu sederhana: pakai boleh, belajar boleh, kembangkan boleh — claim jangan.
+
+## ◇ Creator
+
+<div align="center">
+
+### XvnSynC
+
+Founder · Lead Developer
+
+</div>
+
+## ◇ Contribute
+
+Punya ide scraper, menemukan error, atau ingin mengusulkan website untuk dieksplorasi? Masukan dan laporan perbaikan sangat diterima melalui repository ini.
+
+Pastikan setiap kontribusi menghormati sumber asli, tidak menghapus credit, dan tidak menyertakan data rahasia seperti API key, token, atau cookie.
+
+## ◇ Connect
+
+<div align="center">
+
+**OFFICIAL CHANNELS**
+
+[Telegram Channel](https://t.me/aboutvin7x) · [WhatsApp Channel](https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W) · [GitHub](https://github.com/xvnsync)
+
+**CREATOR**
+
+[Telegram](https://t.me/luyatiem)
+
+</div>
+
+---
+
+<details>
+<summary><strong>Disclaimer</strong></summary>
+
+Website dan API dapat berubah sewaktu-waktu. Endpoint, struktur data, batas request, maupun kebijakan akses dapat diperbarui oleh pemilik layanan, sehingga scraper yang sebelumnya berjalan normal mungkin membutuhkan penyesuaian.
 
 Repository ini dibagikan untuk tujuan pembelajaran dan pengembangan. Pengguna bertanggung jawab penuh atas cara mereka menggunakan kode yang tersedia di dalamnya.
 
-## Kontribusi dan Masukan
+</details>
 
-Masukan, laporan error, dan saran pengembangan sangat diterima. Jika Anda menemukan scraper yang tidak lagi berfungsi, memiliki ide perbaikan, atau ingin mengusulkan website lain untuk dieksplorasi, silakan sampaikan melalui repository ini.
+<div align="center">
 
-Setiap kontribusi yang membantu menjaga kualitas, kerapian, dan kebermanfaatan repository ini akan sangat dihargai.
+**XVNSYNC SCRAPER — Investigated carefully. Tested honestly. Shared openly.**
 
-## Creator
+© 2026 XvnSynC
 
-Repository ini dibuat dan dikelola oleh **XvnSynC**.
-
-Telegram: [t.me/luyatiem](https://t.me/luyatiem)
-
-Terima kasih sudah berkunjung. Semoga kode yang dibagikan di repository ini bermanfaat, dapat membantu proses belajar Anda, dan menginspirasi lahirnya proyek-proyek baru yang lebih baik.
+</div>
