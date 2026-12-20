@@ -112,17 +112,6 @@ Standar yang digunakan:
 - Hasil JSON konsisten dan menyertakan identitas creator
 - Tidak ada API key, token, cookie, atau data rahasia di dalam kode
 
-## ✨ Features
-
-| Feature | Status |
-| --- | :---: |
-| Investigasi sumber data sebelum coding | ✅ |
-| JavaScript CommonJS | ✅ |
-| Hasil JSON konsisten | ✅ |
-| Timeout dan error handling | ✅ |
-| Pengujian sebelum dibagikan | ✅ |
-| Tanpa secret di dalam kode | ✅ |
-
 ## 📜 Rules
 
 Repository ini dibagikan untuk belajar dan dikembangkan secara bertanggung jawab. Dengan menggunakan kode dari repository ini, kamu setuju untuk menghormati ketentuan berikut:
