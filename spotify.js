@@ -2,7 +2,7 @@
  * Judul : Spotify Metadata Search
  * Base URL : https://open.spotify.com/
  * Author : XvnSynC - t.me/luyatiem
- * Deskripsi : Scraper metadata musik legal untuk search track, album, artist, dan playlist, serta mengambil detail track, album, artist, dan playlist dari URL atau ID Spotify. Menggunakan Spotify Web API resmi untuk search dan detail, serta Spotify oEmbed/embed untuk detail URL apabila credential belum diisi. Isi const SPOTIFY_CLIENT_ID dan SPOTIFY_CLIENT_SECRET di bagian atas file untuk mengaktifkan search. Mengembalikan cover, artist, album, durasi, tanggal rilis, genre, URL Spotify, dan preview resmi apabila tersedia, tanpa URL download MP3 full.
+ * Deskripsi : Scraper metadata musik legal untuk search track, album, artist, dan playlist, serta mengambil detail track, album, artist, dan playlist dari URL atau ID Spotify. Menggunakan Spotify Web API resmi untuk search dan detail, serta Spotify oEmbed/embed untuk detail URL apabila credential belum diisi. Isi const SPOTIFY_CLIENT_ID dan SPOTIFY_CLIENT_SECRET di bagian atas file untuk mengaktifkan search. Mengembalikan cover, artist, album, durasi, tanggal rilis, genre, URL Spotify, preview resmi apabila tersedia, serta plain lyrics dan synced lyrics dari LRCLIB, tanpa URL download MP3 full.
  * Channel Telegram : https://t.me/aboutvin7x
  * Channel WhatsApp : https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
  */
@@ -393,11 +393,111 @@ async function playlist(input, options = {}) {
     return detail(input, { ...options, type: "playlist" });
 }
 
+function mapLyrics(item) {
+    return {
+        id: item.id || null,
+        name: item.name || item.trackName || null,
+        trackName: item.trackName || null,
+        artistName: item.artistName || null,
+        albumName: item.albumName || null,
+        duration: item.duration ?? null,
+        instrumental: Boolean(item.instrumental),
+        hasWordSync: Boolean(item.hasWordSync),
+        plainLyrics: item.plainLyrics || null,
+        syncedLyrics: item.syncedLyrics || null,
+        source: "lrclib"
+    };
+}
+
+async function searchLyrics(query, options = {}) {
+    try {
+        const config = validateOptions(options);
+        let trackName = options.trackName || options.track || "";
+        let artistName = options.artistName || options.artist || "";
+
+        if (typeof query === "string" && query.trim()) {
+            const parts = query.split(/\s+-\s+/);
+
+            if (!trackName) {
+                trackName = parts[0]?.trim() || "";
+            }
+
+            if (!artistName && parts.length > 1) {
+                artistName = parts.slice(1).join(" - ").trim();
+            }
+        }
+
+        if (!trackName && !artistName) {
+            throw new Error("Track name or artist name is required");
+        }
+
+        const params = new URLSearchParams();
+
+        if (trackName) {
+            params.set("track_name", trackName);
+        }
+
+        if (artistName) {
+            params.set("artist_name", artistName);
+        }
+
+        if (options.albumName || options.album) {
+            params.set("album_name", options.albumName || options.album);
+        }
+
+        const data = await fetchJson(`https://lrclib.net/api/search?${params}`, {
+            timeout: config.timeout,
+            headers: { "User-Agent": "xvnsync-scraper (https://github.com/xvnsync/scraper)" }
+        });
+        const items = Array.isArray(data) ? data.slice(0, config.limit).map(mapLyrics) : [];
+
+        return success({
+            query: query || `${trackName} - ${artistName}`.trim(),
+            source: "lrclib",
+            total: Array.isArray(data) ? data.length : 0,
+            items
+        });
+    } catch (error) {
+        return failure(error);
+    }
+}
+
+async function lyrics(query, options = {}) {
+    try {
+        const config = validateOptions(options);
+
+        if (options.id) {
+            const data = await fetchJson(`https://lrclib.net/api/get/${encodeURIComponent(options.id)}`, {
+                timeout: config.timeout,
+                headers: { "User-Agent": "xvnsync-scraper (https://github.com/xvnsync/scraper)" }
+            });
+
+            return success(mapLyrics(data));
+        }
+
+        const searched = await searchLyrics(query, { ...options, limit: 1 });
+
+        if (!searched.status) {
+            return searched;
+        }
+
+        if (!searched.result.items.length) {
+            throw new Error("Lyrics were not found on LRCLIB");
+        }
+
+        return success(searched.result.items[0]);
+    } catch (error) {
+        return failure(error);
+    }
+}
+
 module.exports = {
     search,
     track,
     album,
     artist,
     playlist,
-    detail
+    detail,
+    lyrics,
+    searchLyrics
 };
