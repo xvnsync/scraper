@@ -82,7 +82,6 @@ Setiap scraper dirancang agar sederhana, rapi, mudah dipelajari, dan menghasilka
   <img src="https://cdn.simpleicons.org/opencode/111827" width="52" height="52" alt="OpenCode" />
 </picture>
 
-<sub><b>Claude</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>AntiGravity</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>OpenCode</b></sub>
 
 </div>
 
