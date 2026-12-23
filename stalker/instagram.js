@@ -38,14 +38,31 @@ async function stalker(username) {
         const stats = description.match(/^([\d.,]+[KMB]?)\s+Followers,\s+([\d.,]+)\s+Following,\s+([\d.,]+)\s+Posts/);
         if (!stats) throw new Error('Profil tidak ditemukan atau tidak publik');
         const name = title.replace(/\s*\(@[^)]+\).*$/, '');
+        const pick = (pattern) => {
+            const found = html.match(pattern);
+            return found ? found[1] : null;
+        };
+        const bioRaw = pick(/"biography":"((?:[^"\\]|\\.)*)"/);
+        let bio = null;
+        try {
+            bio = bioRaw ? JSON.parse(`"${bioRaw}"`) : null;
+        } catch (error) {
+            bio = bioRaw;
+        }
+        const followerCount = pick(/"follower_count":(\d+)/);
+        const followingCount = pick(/"following_count":(\d+)/);
         return {
             creator,
             status: true,
             result: {
+                id: pick(/"xig_user_by_username":\{"pk":"(\d+)"/),
                 username: clean,
-                name,
-                followers: stats[1],
-                following: stats[2],
+                name: pick(/"full_name":"([^"]*)"/) || name,
+                bio,
+                verified: /"is_verified":true/.test(html),
+                isPrivate: /"is_private":true/.test(html),
+                followers: followerCount ? Number(followerCount) : stats[1],
+                following: followingCount ? Number(followingCount) : stats[2],
                 posts: stats[3],
                 profilePicture: image ? decodeHtml(image) : null,
                 url: `https://www.instagram.com/${clean}/`
