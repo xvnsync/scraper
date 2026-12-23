@@ -17,7 +17,7 @@ async function stalker(handle) {
     try {
         const clean = String(handle).replace(/^@/, '').trim();
         if (!clean) throw new Error('Handle wajib diisi');
-        const response = await fetch(`https://www.youtube.com/@${clean}`, {
+        const response = await fetch(`https://www.youtube.com/@${clean}/about`, {
             headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en-US' },
             signal: AbortSignal.timeout(20000)
         });
@@ -35,6 +35,16 @@ async function stalker(handle) {
                 if (part.text && part.text.content) texts.push(part.text.content);
             }
         }
+        const findAbout = (obj) => {
+            if (!obj || typeof obj !== 'object') return null;
+            if (obj.aboutChannelViewModel) return obj.aboutChannelViewModel;
+            for (const value of Object.values(obj)) {
+                const found = findAbout(value);
+                if (found) return found;
+            }
+            return null;
+        };
+        const about = findAbout(data) || {};
         const avatar = meta.avatar && meta.avatar.thumbnails && meta.avatar.thumbnails.length
             ? meta.avatar.thumbnails[meta.avatar.thumbnails.length - 1].url
             : null;
@@ -47,8 +57,11 @@ async function stalker(handle) {
                 name: meta.title,
                 description: meta.description || null,
                 keywords: meta.keywords || null,
-                subscribers: texts[1] ? texts[1].replace(/^(\d+(?:\.\d+)?[KMB]).*$/, '$1') : null,
-                videos: texts[1] ? texts[1].replace(/^\d+(?:\.\d+)?[KMB]/, '') || null : null,
+                subscribers: about.subscriberCountText || null,
+                videos: about.videoCountText || null,
+                totalViews: about.viewCountText || null,
+                country: about.country || null,
+                joined: about.joinedDateText ? about.joinedDateText.content : null,
                 avatar,
                 url: `https://www.youtube.com/@${clean}`
             }
