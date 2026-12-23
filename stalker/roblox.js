@@ -1,10 +1,10 @@
 /*
- * Judul: Roblox Stalker
- * Base URL: https://roblox.com/
- * Author: XvnSynC - t.me/luyatiem
- * Deskripsi: Stalker profil Roblox dari username: info akun, avatar, friends, followers, groups, dan presence.
- * Channel Telegram: https://t.me/aboutvin7x
- * Channel WhatsApp: https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
+ * Judul : Roblox User Stalker
+ * Base URL : https://www.roblox.com/
+ * Author : XvnSynC - t.me/luyatiem
+ * Deskripsi : Scraper Roblox untuk mengambil informasi lengkap akun berdasarkan username, User ID, atau URL profil. Mendukung ekstraksi username, display name, deskripsi, tanggal pembuatan akun, status banned, verified badge, avatar, jumlah teman, followers, following, daftar grup beserta role dan jumlah anggota, serta status kehadiran pengguna seperti Online, Offline, InGame, dan InStudio. Dilengkapi informasi lokasi terakhir dan waktu terakhir online jika tersedia.
+ * Channel Telegram : https://t.me/aboutvin7x
+ * Channel WhatsApp : https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
  */
 
 'use strict';
