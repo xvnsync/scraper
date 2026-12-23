@@ -64,6 +64,15 @@ async function stalker(username) {
                 followers: followerCount ? Number(followerCount) : stats[1],
                 following: followingCount ? Number(followingCount) : stats[2],
                 posts: stats[3],
+                hasStory: (() => {
+                    const latest = pick(/"latest_reel_media":(\d+)/);
+                    return latest ? (Date.now() / 1000 - Number(latest)) < 86400 : false;
+                })(),
+                storyUpdatedAt: (() => {
+                    const latest = pick(/"latest_reel_media":(\d+)/);
+                    return latest && Number(latest) > 0 ? new Date(Number(latest) * 1000).toISOString() : null;
+                })(),
+                storyUrl: `https://www.instagram.com/stories/${clean}/`,
                 profilePicture: image ? decodeHtml(image) : null,
                 url: `https://www.instagram.com/${clean}/`
             }
