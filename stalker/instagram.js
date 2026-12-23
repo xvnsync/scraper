@@ -49,6 +49,22 @@ async function stalker(username) {
         } catch (error) {
             bio = bioRaw;
         }
+        const links = [];
+        const bioLinksMatch = html.match(/"bio_links":(\[(?:[^\[\]]|\[[^\]]*\])*\])/);
+        if (bioLinksMatch) {
+            try {
+                for (const link of JSON.parse(bioLinksMatch[1])) {
+                    let url = link.url || null;
+                    if (!url && link.lynx_url) {
+                        const parsed = new URL(link.lynx_url);
+                        url = parsed.searchParams.get('u');
+                    }
+                    if (url) links.push({ title: link.title || null, url });
+                }
+            } catch (error) {
+                // abaikan bio_links yang tidak bisa diparse
+            }
+        }
         const followerCount = pick(/"follower_count":(\d+)/);
         const followingCount = pick(/"following_count":(\d+)/);
         return {
@@ -64,15 +80,7 @@ async function stalker(username) {
                 followers: followerCount ? Number(followerCount) : stats[1],
                 following: followingCount ? Number(followingCount) : stats[2],
                 posts: stats[3],
-                hasStory: (() => {
-                    const latest = pick(/"latest_reel_media":(\d+)/);
-                    return latest ? (Date.now() / 1000 - Number(latest)) < 86400 : false;
-                })(),
-                storyUpdatedAt: (() => {
-                    const latest = pick(/"latest_reel_media":(\d+)/);
-                    return latest && Number(latest) > 0 ? new Date(Number(latest) * 1000).toISOString() : null;
-                })(),
-                storyUrl: `https://www.instagram.com/stories/${clean}/`,
+                links,
                 profilePicture: image ? decodeHtml(image) : null,
                 url: `https://www.instagram.com/${clean}/`
             }
