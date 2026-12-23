@@ -1,10 +1,10 @@
 /*
- * Judul: YouTube Stalker
- * Base URL: https://www.youtube.com/
- * Author: XvnSynC - t.me/luyatiem
- * Deskripsi: Stalker channel publik YouTube dari handle: nama, channel ID, subscribers, videos, deskripsi, dan avatar.
- * Channel Telegram: https://t.me/aboutvin7x
- * Channel WhatsApp: https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
+ * Judul : YouTube Channel Stalker
+ * Base URL : https://www.youtube.com/
+ * Author : XvnSynC - t.me/luyatiem
+ * Deskripsi : Scraper YouTube untuk mengambil informasi lengkap channel berdasarkan handle, Channel ID, atau URL channel. Mendukung ekstraksi nama channel, handle, deskripsi, keywords, jumlah subscriber, video, total views, negara, tanggal bergabung, foto profil, serta URL channel. Mengambil data dari halaman publik YouTube tanpa memerlukan API key maupun login.
+ * Channel Telegram : https://t.me/aboutvin7x
+ * Channel WhatsApp : https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
  */
 
 'use strict';
