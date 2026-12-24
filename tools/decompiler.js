@@ -15,10 +15,25 @@ const readline = require('readline');
 
 const creator = "XvnSynC - t.me/luyatiem";
 
+const supportedTypes = [
+    'exe', 'dll', 'msi', 'cab', 'dmg',
+    'jar', 'war', 'ear', 'class',
+    'apk', 'xapk', 'aab', 'aar', 'apkm', 'apks', 'dex', 'smali',
+    'pyc', 'pyo', 'rpyc', 'rpa',
+    'luac', 'lub', 'luau', 'luajit',
+    'rbxl', 'rbxm', 'rbxlx', 'rbxmx',
+    'js', 'mjs', 'cjs', 'map', 'hbc', 'bundle',
+    'bsp', 'swf', 'asar', 'smx', 'amxx'
+];
+
 async function decompile(filePath) {
     try {
         if (!filePath || !fs.existsSync(filePath)) throw new Error('File tidak ditemukan');
         const fileName = path.basename(filePath);
+        const type = path.extname(fileName).slice(1).toLowerCase();
+        if (!supportedTypes.includes(type)) {
+            throw new Error(`Tipe .${type} tidak didukung. Tipe yang didukung: ${supportedTypes.join(', ')}`);
+        }
         const form = new FormData();
         form.append('file', new Blob([fs.readFileSync(filePath)]), fileName);
         const response = await fetch('https://www.decompiler.com/upload', {
@@ -37,6 +52,7 @@ async function decompile(filePath) {
             status: true,
             result: {
                 fileName,
+                type,
                 fileSize: fs.statSync(filePath).size,
                 resultUrl
             }
@@ -63,5 +79,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-    decompile
+    decompile,
+    supportedTypes
 };
