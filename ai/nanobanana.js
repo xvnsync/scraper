@@ -66,8 +66,10 @@ async function edit(filePath, prompt, ratio = 'match_input_image') {
                     }
                 };
             }
-            if (json.code && json.code !== 100000 && json.code !== 300000) {
-                throw new Error((json.message && json.message.en) || 'Task processing failed');
+            const message = (json.message && json.message.en) || '';
+            const stillProcessing = (json.result && json.result.status === 0) || /processing/i.test(message);
+            if (!stillProcessing && json.code && json.code !== 100000 && json.code !== 300000) {
+                throw new Error(message || 'Task processing failed');
             }
             await sleep(5000);
         }
