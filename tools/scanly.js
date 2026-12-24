@@ -40,12 +40,34 @@ async function scan(filePath) {
         }
         const explicit = (scores.porn || 0) + (scores.hentai || 0);
         const verdict = explicit > 0.3 ? 'Explicit' : (scores.sexy || 0) > 0.3 ? 'Suggestive' : 'Safe';
+        const percent = (value) => `${(value * 100).toFixed(1)}%`;
+        const dominant = predictions[0];
+        const riskScore = Math.round(explicit * 100);
         return {
             creator,
             status: true,
             result: {
                 fileName: path.basename(filePath),
+                fileSize: fs.statSync(filePath).size,
+                width: image.width,
+                height: image.height,
                 verdict,
+                description: verdict === 'Explicit'
+                    ? 'This image likely contains explicit content.'
+                    : verdict === 'Suggestive'
+                        ? 'This image may contain suggestive content.'
+                        : 'No explicit or suggestive content detected.',
+                isSafe: verdict === 'Safe',
+                riskScore,
+                dominantClass: dominant.className,
+                dominantProbability: dominant.probability,
+                percentages: {
+                    neutral: percent(scores.neutral || 0),
+                    drawing: percent(scores.drawing || 0),
+                    sexy: percent(scores.sexy || 0),
+                    hentai: percent(scores.hentai || 0),
+                    porn: percent(scores.porn || 0)
+                },
                 scores: {
                     neutral: scores.neutral || 0,
                     drawing: scores.drawing || 0,
