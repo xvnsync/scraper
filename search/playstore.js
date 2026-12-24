@@ -53,6 +53,13 @@ async function detail(packageId) {
         const developer = cleanText((html.match(/class="Vbfug[^"]*"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || '') || null;
         const rating = (html.match(/aria-label="Diberi rating ([\d,]+) bintang/) || html.match(/aria-label="Rated ([\d.]+) stars/) || [])[1] || null;
         const downloads = (html.match(/class="ClM7O">([^<]+)<\/div><div class="g1rdde">(?:Download|Downloads)/) || [])[1] || null;
+        const categories = [...html.matchAll(/\/store\/apps\/category\/([A-Z_]+)/g)].map((match) => match[1]);
+        const category = categories.find((item) => item !== 'FAMILY') || categories[0] || null;
+        const screenshots = [...html.matchAll(/https:\/\/play-lh\.googleusercontent\.com\/[A-Za-z0-9_-]+=w526-h296[^"\\]*/g)]
+            .map((match) => match[0])
+            .filter((value, index, array) => array.indexOf(value) === index)
+            .slice(0, 10);
+        const price = /Gratis|Free/.test(html) ? 'Gratis' : null;
         const reviews = (html.match(/class="g1rdde">([\d.,]+[KMB]? (?:ulasan|reviews))</) || [])[1] || null;
         return {
             creator,
@@ -65,7 +72,10 @@ async function detail(packageId) {
                 downloads,
                 reviews,
                 description,
+                category,
+                price,
                 image,
+                screenshots,
                 url: `https://play.google.com/store/apps/details?id=${packageId}`
             }
         };
