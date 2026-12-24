@@ -40,6 +40,40 @@ async function register(prefix = 'melvin') {
     }
 }
 
+async function createCode(username, password, data) {
+    try {
+        const login = await fetch('https://sharecodeku.vercel.app/api/auth?action=login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password }),
+            signal: AbortSignal.timeout(60000)
+        });
+        if (!login.ok) throw new Error('Login gagal');
+        const cookie = (login.headers.getSetCookie() || []).map((item) => item.split(';')[0]).join('; ');
+        const response = await fetch('https://sharecodeku.vercel.app/api/codes?action=create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Cookie: cookie },
+            body: JSON.stringify({
+                title: data.title,
+                author: data.author || 'XvnSynC',
+                language: data.language || 'javascript',
+                category: data.category || 'Plugin Bot',
+                tags: data.tags || [],
+                description: data.description || '',
+                code: data.code,
+                visibility: data.visibility || 'public',
+                expires: data.expires || 'never'
+            }),
+            signal: AbortSignal.timeout(60000)
+        });
+        const json = await response.json();
+        if (!json.status) throw new Error(json.message || `Request failed with HTTP ${response.status}`);
+        return { creator, status: true, result: json.result };
+    } catch (error) {
+        return { creator, status: false, message: error.message };
+    }
+}
+
 function ask(rl, question) {
     return new Promise((resolvePromise) => rl.question(question, resolvePromise));
 }
@@ -57,5 +91,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-    register
+    register,
+    createCode
 };
