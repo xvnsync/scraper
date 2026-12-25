@@ -2,7 +2,7 @@
  * Judul: AM Finder
  * Base URL: https://www.tiktok.com/
  * Author: XvnSynC - t.me/luyatiem
- * Deskripsi: Cari link preset Alight Motion dari komentar utama dan balasan video TikTok.
+ * Deskripsi: Cari link preset Alight Motion dari komentar utama dan balasan video TikTok, scan semua komentar, tampil 10 per halaman.
  * Channel Telegram: https://t.me/aboutvin7x
  * Channel WhatsApp: https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
  */
@@ -18,9 +18,11 @@ const headers = {
 };
 const alightRegex = /https?:\/\/(?:www\.)?(?:alightcreative\.com\/am\/share\/[^\s'")>]+|alight\.link\/[^\s'")>]+)/gi;
 const urlRegex = /https?:\/\/[^\s'")>]+/gi;
+const pageLimit = 10;
 
 async function resolveVideoId(url) {
     const response = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(60000) });
+    if (response.body) response.body.cancel().catch(() => {});
     const match = response.url.match(/\/(?:video|photo)\/(\d+)/) || url.match(/(\d{15,22})/);
     if (!match) throw new Error('Gagal mendeteksi ID video dari URL');
     return match[1];
@@ -42,7 +44,7 @@ function collect(text, type, author, nickname, likes, time, found, results) {
     }
 }
 
-async function find(url, maxMainComments = 500, offset = 0) {
+async function find(url, offset = 0) {
     try {
         if (!url) throw new Error('URL TikTok wajib diisi');
         const videoId = await resolveVideoId(url);
@@ -52,9 +54,8 @@ async function find(url, maxMainComments = 500, offset = 0) {
         let hasMore = true;
         let mainScanned = 0;
         let repliesScanned = 0;
-        while (hasMore && mainScanned < maxMainComments) {
-            const count = Math.min(50, maxMainComments - mainScanned);
-            const json = await fetchJson(`https://www.tiktok.com/api/comment/list/?aid=1988&app_language=en&app_name=tiktok_web&aweme_id=${videoId}&count=${count}&cursor=${cursor}`);
+        while (hasMore) {
+            const json = await fetchJson(`https://www.tiktok.com/api/comment/list/?aid=1988&app_language=en&app_name=tiktok_web&aweme_id=${videoId}&count=50&cursor=${cursor}`);
             const comments = json.comments || [];
             if (!comments.length) break;
             for (const comment of comments) {
@@ -63,13 +64,11 @@ async function find(url, maxMainComments = 500, offset = 0) {
                 if (comment.reply_comment_total > 0) {
                     let replyCursor = 0;
                     let replyMore = true;
-                    let replyCount = 0;
-                    while (replyMore && replyCount < 30) {
+                    while (replyMore) {
                         const replyJson = await fetchJson(`https://www.tiktok.com/api/comment/list/reply/?aid=1988&app_language=en&app_name=tiktok_web&item_id=${videoId}&comment_id=${comment.cid}&count=20&cursor=${replyCursor}`);
                         const replies = replyJson.comments || [];
                         if (!replies.length) break;
                         for (const reply of replies) {
-                            replyCount++;
                             repliesScanned++;
                             collect(reply.text || '', `Balasan ke @${comment.user?.unique_id || 'user'}`, reply.user?.unique_id || 'unknown', reply.user?.nickname || '', reply.digg_count || 0, reply.create_time, found, results);
                         }
@@ -77,7 +76,6 @@ async function find(url, maxMainComments = 500, offset = 0) {
                         replyCursor = replyJson.cursor ?? replyCursor + replies.length;
                     }
                 }
-                if (mainScanned >= maxMainComments) break;
             }
             hasMore = Boolean(json.has_more);
             cursor = json.cursor ?? cursor + comments.length;
@@ -91,9 +89,9 @@ async function find(url, maxMainComments = 500, offset = 0) {
                 stats: { mainCommentsScanned: mainScanned, repliesScanned, foundCount: results.length },
                 totalLinks: results.length,
                 offset,
-                limit: 20,
-                hasNext: (offset + 1) * 20 < results.length,
-                results: results.slice(offset * 20, offset * 20 + 20)
+                limit: pageLimit,
+                hasNext: (offset + 1) * pageLimit < results.length,
+                results: results.slice(offset * pageLimit, offset * pageLimit + pageLimit)
             }
         };
     } catch (error) {
@@ -108,9 +106,16 @@ function ask(rl, question) {
 async function main() {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     console.log('\n=== AM Finder ===');
-    const url = await ask(rl, 'URL TikTok: ');
-    const offset = await ask(rl, 'Offset (0 = 20 pertama, 1 = berikutnya): ');
-    console.log(JSON.stringify(await find(url.trim(), 500, parseInt(offset, 10) || 0), null, 2));
+    const url = await ask(rl, 'Masukan URL TikTok: ');
+    let offset = 0;
+    while (true) {
+        const data = await find(url.trim(), offset);
+        console.log(JSON.stringify(data, null, 2));
+        if (!data.status || !data.result.hasNext) break;
+        const next = await ask(rl, 'Lihat 10 link berikutnya? (y/n): ');
+        if (next.trim().toLowerCase() !== 'y') break;
+        offset++;
+    }
     rl.close();
 }
 
