@@ -42,7 +42,7 @@ function collect(text, type, author, nickname, likes, time, found, results) {
     }
 }
 
-async function find(url, maxMainComments = 100) {
+async function find(url, maxMainComments = 500, offset = 0) {
     try {
         if (!url) throw new Error('URL TikTok wajib diisi');
         const videoId = await resolveVideoId(url);
@@ -89,7 +89,11 @@ async function find(url, maxMainComments = 100) {
                 videoId,
                 url,
                 stats: { mainCommentsScanned: mainScanned, repliesScanned, foundCount: results.length },
-                results
+                totalLinks: results.length,
+                offset,
+                limit: 20,
+                hasNext: (offset + 1) * 20 < results.length,
+                results: results.slice(offset * 20, offset * 20 + 20)
             }
         };
     } catch (error) {
@@ -105,7 +109,8 @@ async function main() {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     console.log('\n=== AM Finder ===');
     const url = await ask(rl, 'URL TikTok: ');
-    console.log(JSON.stringify(await find(url.trim()), null, 2));
+    const offset = await ask(rl, 'Offset (0 = 20 pertama, 1 = berikutnya): ');
+    console.log(JSON.stringify(await find(url.trim(), 500, parseInt(offset, 10) || 0), null, 2));
     rl.close();
 }
 
