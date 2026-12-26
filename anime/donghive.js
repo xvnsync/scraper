@@ -1,5 +1,5 @@
 /*
- * Judul : Donghive Anime Scraper
+ * Judul : Donghive Scraper
  * Base URL : https://donghive.vip/
  * Author : XvnSynC - t.me/luyatiem
  * Deskripsi : Scraper Donghive untuk mencari dan menjelajahi donghua, melihat daftar anime terbaru, ongoing, jadwal rilis, serta mengambil detail informasi donghua. Mendukung ekstraksi judul, sinopsis, thumbnail, genre, status, studio, network, negara, tahun rilis, dan daftar episode. Dilengkapi fitur Stream Finder untuk menelusuri sumber pemutar video dan mengambil link streaming dalam format M3U8, MP4, iframe, maupun embed melalui halaman episode, AJAX, dan endpoint WordPress REST API.
