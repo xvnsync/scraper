@@ -44,12 +44,13 @@ function parseList(html) {
     return items;
 }
 
-async function home(page = 1) {
+async function home(page = 1, limit = 10) {
     try {
         const html = await fetchPage(page > 1 ? `${baseUrl}/page/${page}/` : `${baseUrl}/`);
         const items = parseList(html);
         if (!items.length) throw new Error('Data home tidak ditemukan');
-        return { creator, status: true, result: { page, total: items.length, items } };
+        const sliced = items.slice(0, Math.max(1, limit));
+        return { creator, status: true, result: { page, limit, total: sliced.length, totalAvailable: items.length, items: sliced } };
     } catch (error) {
         return { creator, status: false, message: error.message };
     }
@@ -124,7 +125,8 @@ async function ongoing(page = 1) {
     try {
         const html = await fetchPage(`${baseUrl}/ongoing/${page > 1 ? `page/${page}/` : ''}`);
         const items = parseList(html);
-        return { creator, status: true, result: { page, total: items.length, items } };
+        const sliced = items.slice(0, Math.max(1, limit));
+        return { creator, status: true, result: { page, limit, total: sliced.length, totalAvailable: items.length, items: sliced } };
     } catch (error) {
         return { creator, status: false, message: error.message };
     }
