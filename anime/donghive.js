@@ -1,10 +1,10 @@
 /*
- * Judul: Donghive Donghua
- * Base URL: https://donghive.vip
- * Author: XvnSynC - t.me/luyatiem
- * Deskripsi: Ambil home, search, detail, dan schedule donghua dari Donghive.
- * Channel Telegram: https://t.me/aboutvin7x
- * Channel WhatsApp: https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
+ * Judul : Donghive Anime Scraper
+ * Base URL : https://donghive.vip/
+ * Author : XvnSynC - t.me/luyatiem
+ * Deskripsi : Scraper Donghive untuk mencari dan menjelajahi donghua, melihat daftar anime terbaru, ongoing, jadwal rilis, serta mengambil detail informasi donghua. Mendukung ekstraksi judul, sinopsis, thumbnail, genre, status, studio, network, negara, tahun rilis, dan daftar episode. Dilengkapi fitur Stream Finder untuk menelusuri sumber pemutar video dan mengambil link streaming dalam format M3U8, MP4, iframe, maupun embed melalui halaman episode, AJAX, dan endpoint WordPress REST API.
+ * Channel Telegram : https://t.me/aboutvin7x
+ * Channel WhatsApp : https://whatsapp.com/channel/0029VbEGQYwFMqrOXqPPdz3W
  */
 
 'use strict'
