@@ -19,7 +19,7 @@ function clean(value) {
 }
 
 async function fetchPage(url) {
-    const response = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(60000) });
+    const response = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36' }, signal: AbortSignal.timeout(60000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.text();
 }
@@ -82,7 +82,15 @@ async function detail(url) {
                 title: clean((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]),
                 synopsis: clean((html.match(/class="entry-content[^"]*"[^>]*>([\s\S]*?)<\/div>/) || [])[1]),
                 thumbnail: (html.match(/property="og:image" content="([^"]+)"/) || [])[1] || null,
-                genres: [...html.matchAll(/href="https:\/\/donghive\.vip\/genres\/[^"]+"[^>]*>([\s\S]*?)<\/a>/g)].map((match) => clean(match[1])),
+                genres: [...new Set([...html.matchAll(/href="https:\/\/donghive\.vip\/genres\/[^"]+"[^>]*>([\s\S]*?)<\/a>/g)].map((match) => clean(match[1])))],
+                status: clean((html.match(/Status:\s*<\/b>\s*([^<]+)/) || [])[1]),
+                studio: clean((html.match(/Studio:\s*<\/b>([\s\S]*?)<\/span>/) || [])[1]),
+                network: clean((html.match(/Network:\s*<\/b>([\s\S]*?)<\/span>/) || [])[1]),
+                type: clean((html.match(/Type:\s*<\/b>\s*([^<]+)/) || [])[1]),
+                totalEpisodes: clean((html.match(/Episodes:\s*<\/b>\s*([^<]+)/) || [])[1]),
+                released: clean((html.match(/Released:\s*<\/b>\s*([^<]+)/) || [])[1]),
+                country: clean((html.match(/Country:\s*<\/b>([\s\S]*?)<\/span>/) || [])[1]),
+                updatedOn: clean((html.match(/Updated on:\s*<\/b>([\s\S]*?)<\/span>/) || [])[1]),
                 episodes: episodes.slice(0, 100),
                 url
             }
@@ -97,6 +105,26 @@ async function schedule() {
         const html = await fetchPage(`${baseUrl}/schedule/`);
         const items = parseList(html);
         return { creator, status: true, result: { total: items.length, items } };
+    } catch (error) {
+        return { creator, status: false, message: error.message };
+    }
+}
+
+async function genres() {
+    try {
+        const html = await fetchPage(`${baseUrl}/`);
+        const list = [...new Map([...html.matchAll(/href="(https:\/\/donghive\.vip\/genres\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((match) => [match[1], { name: clean(match[2]), url: match[1] }])).values()];
+        return { creator, status: true, result: { total: list.length, genres: list } };
+    } catch (error) {
+        return { creator, status: false, message: error.message };
+    }
+}
+
+async function ongoing(page = 1) {
+    try {
+        const html = await fetchPage(`${baseUrl}/ongoing/${page > 1 ? `page/${page}/` : ''}`);
+        const items = parseList(html);
+        return { creator, status: true, result: { page, total: items.length, items } };
     } catch (error) {
         return { creator, status: false, message: error.message };
     }
@@ -127,5 +155,7 @@ module.exports = {
     home,
     search,
     detail,
-    schedule
+    schedule,
+    genres,
+    ongoing
 };
